@@ -1,0 +1,109 @@
+# AWN-CL Configuration (Full SNR) for protocol dataset
+# 与 OpenGCD/CAMP 对齐：初始 4 类，每阶段新增 1 类，共 5 个 task（含预训练）
+
+# Basic Settings
+seed: 42
+gpu: "0"
+
+# Data Loading
+batch_size: 256
+num_workers: 4
+
+# Optimizer
+optimizer: AdamW
+init_lr: 5e-4
+init_weight_decay: 1e-4
+increment_lr: 1e-4
+increment_weight_decay: 2e-5
+
+# Training Settings
+dataset: protocol
+snr_range: [-10, 10]
+n_views: 2
+stage: 5
+init_epochs: 30
+labeled_classes: 4
+increment_epochs: 20
+increment_classes: 1
+labeled_batch_size: 32
+
+# init train
+theta1: 0.1
+theta2: 0.4
+
+# increment train
+cosine_temp: 0.25
+
+# MeMax Weight
+memax_weight: 1.0
+
+# Teacher Temperature
+warmup_teacher_temp: 0.1
+teacher_temp: 0.07
+warmup_teacher_temp_epochs: 10
+
+# AWN Settings
+num_levels: 4
+in_channels: 64
+kernel_size: 5
+regu_details: 0.01
+regu_approx: 0.01
+
+# DINOHead
+hidden_dim: 512
+n_layers: 1
+
+# Memory
+exemplars_per_class: 50
+
+# Thresholds
+theta1: 0.1
+theta2: 0.4
+
+# AdaThreshold
+adathres: OpenFree
+adathres_init: -1
+adathres_alpha: 0.99
+adathres_warm_threshold: 0.5
+adathres_min_threshold: 0.3
+adathres_warmup: 10
+adathres_warmup_epochs: 10
+adathres_novel_warm_threshold: 0.3
+adathres_novel_min_threshold: 0.1
+adathres_novel_warmup_epochs: 10
+
+# Sinkhorn
+sk_epsilon: 0.1
+sk_iters: 10
+adjust_prior: -1
+sk_prior_momentum: 0.9
+sk_prior_blend: 0.2
+
+# Queue
+queue_len: 1024
+hard_logit: True
+has_confidence: True
+has_supervised: True
+
+# EMA
+ema_inf: True
+ema_alpha: 0.995
+
+# KNN
+K: 5
+K_d: 10
+
+# IoU NMS
+iou_threshold: 0.3
+
+# Difficulty / Budget
+min_quota: 15
+budget_ratio: 0.9
+difficulty_strategy: mixed
+memory_selection: peak_plus_kcenter
+kcenter_fill_ratio: 0.9
+kcenter_balance_factor: 2.0
+
+w_conf: 0.5
+w_confusion: 0.3
+w_scarcity: 0.2
